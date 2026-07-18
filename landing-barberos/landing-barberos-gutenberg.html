@@ -1,0 +1,678 @@
+<!-- ============================================================
+  AL BOOKINGS LLC — LANDING DE RECLUTAMIENTO DE BARBEROS
+  Pegar TODO este archivo dentro de UN bloque "HTML personalizado"
+  en Gutenberg (WordPress). No requiere Elementor ni Divi.
+  Única dependencia externa: Google Fonts (Inter).
+  El formulario se renderiza con el shortcode de Fluent Forms.
+============================================================= -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================
+   SISTEMA DE DISEÑO — AL BOOKINGS (scope: .alb-landing)
+   ========================================================== */
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.alb-landing{
+  --alb-primary:#0b4f9c;
+  --alb-primary-dark:#083c77;
+  --alb-secondary:#2f80ed;
+  --alb-bg:#ffffff;
+  --alb-bg-alt:#f7f9fc;
+  --alb-text:#222222;
+  --alb-text-soft:#666666;
+  --alb-border:#e5e7eb;
+  --alb-success:#10b981;
+  --alb-radius:16px;
+  --alb-radius-sm:12px;
+  --alb-shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.06);
+  --alb-shadow-lg:0 12px 40px rgba(11,79,156,.14);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  color:var(--alb-text);
+  background:var(--alb-bg);
+  line-height:1.6;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:clip;
+}
+.alb-landing *,.alb-landing *::before,.alb-landing *::after{box-sizing:border-box}
+.alb-landing img,.alb-landing svg{max-width:100%;height:auto;display:block}
+.alb-landing h1,.alb-landing h2,.alb-landing h3{margin:0;line-height:1.2;font-weight:800;letter-spacing:-.02em}
+.alb-landing p{margin:0}
+
+.alb-container{max-width:1120px;margin:0 auto;padding:0 24px}
+.alb-section{padding:88px 0}
+.alb-section--alt{background:var(--alb-bg-alt)}
+
+/* Cabeceras de sección */
+.alb-eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--alb-secondary);background:rgba(47,128,237,.08);border:1px solid rgba(47,128,237,.18);padding:6px 14px;border-radius:999px;margin-bottom:16px}
+.alb-h2{font-size:clamp(28px,4vw,40px);margin-bottom:16px}
+.alb-lead{font-size:18px;color:var(--alb-text-soft);max-width:640px}
+.alb-section-head{text-align:center;margin-bottom:56px}
+.alb-section-head .alb-lead{margin:0 auto}
+
+/* Botones */
+.alb-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:inherit;font-size:17px;font-weight:600;line-height:1;padding:18px 34px;border-radius:var(--alb-radius-sm);border:1px solid transparent;cursor:pointer;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.alb-btn--primary{background:var(--alb-primary);color:#fff;box-shadow:0 6px 18px rgba(11,79,156,.28)}
+.alb-btn--primary:hover{background:var(--alb-secondary);transform:translateY(-2px);box-shadow:0 10px 26px rgba(11,79,156,.32);color:#fff}
+.alb-btn--primary:focus-visible,.alb-btn--ghost:focus-visible,.alb-btn--white:focus-visible{outline:3px solid rgba(47,128,237,.5);outline-offset:3px}
+.alb-btn--ghost{background:#fff;color:var(--alb-primary);border-color:var(--alb-border)}
+.alb-btn--ghost:hover{border-color:var(--alb-secondary);color:var(--alb-secondary);transform:translateY(-2px)}
+.alb-btn--white{background:#fff;color:var(--alb-primary);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.alb-btn--white:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.22)}
+.alb-btn__arrow{transition:transform .18s ease}
+.alb-btn:hover .alb-btn__arrow{transform:translateX(3px)}
+
+/* Animación de entrada (los elementos son visibles sin JS) */
+.alb-reveal{opacity:1;transform:none}
+.alb-js .alb-reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.alb-js .alb-reveal.alb-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.alb-js .alb-reveal{opacity:1;transform:none;transition:none}}
+
+/* ============================ HERO ============================ */
+.alb-hero{position:relative;padding:96px 0 72px;background:linear-gradient(180deg,#f2f7fd 0%,#ffffff 100%);overflow:hidden}
+.alb-hero::before{content:"";position:absolute;top:-220px;right:-160px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(47,128,237,.14),transparent 65%);pointer-events:none}
+.alb-hero::after{content:"";position:absolute;bottom:-260px;left:-180px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(11,79,156,.10),transparent 65%);pointer-events:none}
+.alb-hero__grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;z-index:1}
+.alb-hero__badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--alb-border);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;color:var(--alb-primary);box-shadow:var(--alb-shadow);margin-bottom:24px}
+.alb-hero__badge .alb-dot{width:8px;height:8px;border-radius:50%;background:var(--alb-success);box-shadow:0 0 0 4px rgba(16,185,129,.18);flex:none}
+.alb-hero h1{font-size:clamp(34px,5vw,54px);margin-bottom:20px}
+.alb-hero h1 .alb-accent{color:var(--alb-primary)}
+.alb-hero__sub{font-size:19px;color:var(--alb-text-soft);max-width:540px;margin-bottom:32px}
+.alb-hero__ctas{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:28px}
+.alb-hero__checks{display:flex;flex-wrap:wrap;gap:10px 22px;padding:0;margin:0;list-style:none}
+.alb-hero__checks li{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;color:var(--alb-text-soft)}
+.alb-hero__checks svg{color:var(--alb-success);flex:none}
+.alb-hero__art{position:relative}
+.alb-hero__art svg{width:100%;height:auto;filter:drop-shadow(0 24px 48px rgba(11,79,156,.16))}
+
+/* Franja de confianza */
+.alb-trust{margin-top:64px;position:relative;z-index:1}
+.alb-trust__box{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;background:#fff;border:1px solid var(--alb-border);border-radius:var(--alb-radius);box-shadow:var(--alb-shadow);padding:28px 32px}
+.alb-trust__item{display:flex;align-items:center;gap:14px}
+.alb-trust__icon{width:44px;height:44px;border-radius:12px;background:rgba(47,128,237,.10);color:var(--alb-primary);display:flex;align-items:center;justify-content:center;flex:none}
+.alb-trust__item strong{display:block;font-size:17px;letter-spacing:-.01em}
+.alb-trust__item span{font-size:14px;color:var(--alb-text-soft)}
+
+/* ========================= BENEFICIOS ========================= */
+.alb-benefits{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.alb-card{background:#fff;border:1px solid var(--alb-border);border-radius:var(--alb-radius);padding:32px;box-shadow:var(--alb-shadow);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.alb-card:hover{transform:translateY(-5px);box-shadow:var(--alb-shadow-lg);border-color:rgba(47,128,237,.35)}
+.alb-card__icon{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--alb-primary),var(--alb-secondary));color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.alb-card h3{font-size:20px;margin-bottom:10px;font-weight:700}
+.alb-card p{color:var(--alb-text-soft);font-size:15.5px}
+.alb-split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.alb-split__list{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px}
+.alb-split__list li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
+.alb-split__list svg{color:var(--alb-success);flex:none;margin-top:3px}
+.alb-split__list strong{font-weight:600}
+
+/* ======================= CÓMO FUNCIONA ======================= */
+.alb-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:alb-step}
+.alb-step{position:relative;background:#fff;border:1px solid var(--alb-border);border-radius:var(--alb-radius);padding:32px 28px;box-shadow:var(--alb-shadow);transition:transform .22s ease,box-shadow .22s ease}
+.alb-step:hover{transform:translateY(-5px);box-shadow:var(--alb-shadow-lg)}
+.alb-step__num{position:absolute;top:-16px;left:24px;width:34px;height:34px;border-radius:10px;background:var(--alb-primary);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(11,79,156,.3)}
+.alb-step__icon{width:48px;height:48px;border-radius:12px;background:rgba(47,128,237,.10);color:var(--alb-primary);display:flex;align-items:center;justify-content:center;margin:8px 0 18px}
+.alb-step h3{font-size:18px;margin-bottom:8px;font-weight:700}
+.alb-step p{font-size:14.5px;color:var(--alb-text-soft)}
+.alb-steps__cta{text-align:center;margin-top:48px}
+
+/* ===================== POR QUÉ ELEGIRNOS ===================== */
+.alb-why{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.alb-why .alb-card{padding:28px}
+.alb-why .alb-card__icon{width:46px;height:46px;border-radius:12px;margin-bottom:16px}
+.alb-why h3{font-size:18px}
+
+/* ======================== TESTIMONIOS ======================== */
+.alb-testis{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.alb-testi{background:#fff;border:1px solid var(--alb-border);border-radius:var(--alb-radius);padding:32px;box-shadow:var(--alb-shadow);display:flex;flex-direction:column;gap:16px}
+.alb-testi__stars{display:flex;gap:3px;color:#f5a623}
+.alb-testi__quote{font-size:15.5px;color:var(--alb-text);flex:1}
+.alb-testi__person{display:flex;align-items:center;gap:14px}
+.alb-testi__avatar{width:48px;height:48px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;color:#fff}
+.alb-testi__person strong{display:block;font-size:15px}
+.alb-testi__person span{font-size:13.5px;color:var(--alb-text-soft)}
+.alb-demo-note{text-align:center;font-size:13px;color:var(--alb-text-soft);margin-top:24px}
+
+/* ============================ FAQ ============================ */
+.alb-faq{max-width:760px;margin:0 auto}
+.alb-faq details{background:#fff;border:1px solid var(--alb-border);border-radius:var(--alb-radius-sm);margin-bottom:12px;box-shadow:var(--alb-shadow);overflow:hidden;transition:border-color .2s ease}
+.alb-faq details[open]{border-color:rgba(47,128,237,.4)}
+.alb-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;font-weight:600;font-size:16.5px}
+.alb-faq summary::-webkit-details-marker{display:none}
+.alb-faq summary:focus-visible{outline:3px solid rgba(47,128,237,.5);outline-offset:-3px;border-radius:var(--alb-radius-sm)}
+.alb-faq__chev{flex:none;color:var(--alb-primary);transition:transform .25s ease}
+.alb-faq details[open] .alb-faq__chev{transform:rotate(180deg)}
+.alb-faq__body{padding:0 24px 22px;color:var(--alb-text-soft);font-size:15.5px}
+
+/* ========================= FORMULARIO ========================= */
+.alb-form-section{scroll-margin-top:40px}
+.alb-form-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.alb-form-side h2{font-size:clamp(26px,3.5vw,36px);margin-bottom:16px}
+.alb-form-side .alb-lead{margin-bottom:28px}
+.alb-form-card{background:#fff;border:1px solid var(--alb-border);border-radius:20px;box-shadow:var(--alb-shadow-lg);padding:40px}
+.alb-form-card__head{margin-bottom:24px}
+.alb-form-card__head h3{font-size:22px;margin-bottom:6px}
+.alb-form-card__head p{font-size:14.5px;color:var(--alb-text-soft)}
+.alb-form-secure{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--alb-text-soft);margin-top:18px}
+.alb-form-secure svg{color:var(--alb-success);flex:none}
+
+/* Estilos aplicados al formulario que genera Fluent Forms */
+.alb-form-card .fluentform .ff-el-group{margin-bottom:20px}
+.alb-form-card .fluentform .ff-el-input--label label{font-weight:600;font-size:14.5px;color:var(--alb-text);margin-bottom:6px}
+.alb-form-card .fluentform .ff-el-form-control{width:100%;font-family:'Inter',sans-serif;font-size:15.5px;color:var(--alb-text);background:#fff;border:1.5px solid var(--alb-border);border-radius:10px;padding:13px 16px;transition:border-color .18s ease,box-shadow .18s ease}
+.alb-form-card .fluentform .ff-el-form-control:focus{border-color:var(--alb-secondary);box-shadow:0 0 0 4px rgba(47,128,237,.14);outline:none}
+.alb-form-card .fluentform .ff-el-form-check-label{font-size:15px}
+.alb-form-card .fluentform .ff-btn-submit{width:100%;background:var(--alb-primary);color:#fff;font-family:'Inter',sans-serif;font-size:17px;font-weight:600;border:none;border-radius:12px;padding:17px 28px;cursor:pointer;box-shadow:0 6px 18px rgba(11,79,156,.28);transition:background .18s ease,transform .18s ease}
+.alb-form-card .fluentform .ff-btn-submit:hover{background:var(--alb-secondary);transform:translateY(-2px)}
+.alb-form-card .fluentform .ff-message-success{background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.35);color:#0a7a58;border-radius:12px;padding:18px 20px;font-weight:500}
+.alb-form-card .fluentform .error{color:#d92d20;font-size:13px}
+
+/* ========================== CTA FINAL ========================== */
+.alb-final{background:linear-gradient(135deg,var(--alb-primary-dark) 0%,var(--alb-primary) 55%,var(--alb-secondary) 130%);color:#fff;text-align:center;padding:96px 0;position:relative;overflow:hidden}
+.alb-final::before{content:"";position:absolute;top:-180px;right:-120px;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.12),transparent 65%);pointer-events:none}
+.alb-final h2{font-size:clamp(28px,4vw,42px);margin-bottom:18px}
+.alb-final p{font-size:18px;color:rgba(255,255,255,.85);max-width:600px;margin:0 auto 36px}
+.alb-final__note{font-size:14px;color:rgba(255,255,255,.7);margin-top:20px}
+
+/* =========================== FOOTER =========================== */
+.alb-footer{background:#fff;border-top:1px solid var(--alb-border);padding:36px 0}
+.alb-footer__row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.alb-footer__brand{font-weight:800;font-size:17px;color:var(--alb-primary);letter-spacing:-.01em}
+.alb-footer p{font-size:14px;color:var(--alb-text-soft)}
+.alb-footer nav{display:flex;gap:24px}
+.alb-footer nav a{font-size:14px;color:var(--alb-text-soft);text-decoration:none;transition:color .18s ease}
+.alb-footer nav a:hover{color:var(--alb-primary)}
+
+/* ==================== CTA FLOTANTE (MÓVIL) ==================== */
+.alb-sticky-cta{display:none}
+
+/* ========================= RESPONSIVE ========================= */
+@media (max-width:960px){
+  .alb-section{padding:72px 0}
+  .alb-hero{padding:72px 0 56px}
+  .alb-hero__grid{grid-template-columns:1fr;gap:44px}
+  .alb-hero__art{max-width:480px;margin:0 auto}
+  .alb-trust__box{grid-template-columns:1fr;gap:20px;padding:24px}
+  .alb-benefits{grid-template-columns:1fr}
+  .alb-split{grid-template-columns:1fr;gap:40px}
+  .alb-steps{grid-template-columns:repeat(2,1fr)}
+  .alb-why{grid-template-columns:repeat(2,1fr)}
+  .alb-testis{grid-template-columns:1fr;max-width:520px;margin:0 auto}
+  .alb-form-wrap{grid-template-columns:1fr;gap:40px}
+}
+@media (max-width:640px){
+  .alb-section{padding:60px 0}
+  .alb-container{padding:0 20px}
+  .alb-hero{padding:56px 0 48px}
+  .alb-hero__sub{font-size:17px}
+  .alb-hero__ctas .alb-btn{width:100%}
+  .alb-steps{grid-template-columns:1fr}
+  .alb-why{grid-template-columns:1fr}
+  .alb-card,.alb-form-card{padding:26px}
+  .alb-final{padding:72px 0}
+  .alb-footer__row{flex-direction:column;text-align:center}
+  /* CTA fijo inferior solo en móvil */
+  .alb-js .alb-sticky-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-top:1px solid var(--alb-border);transform:translateY(0);transition:transform .3s ease}
+  .alb-js .alb-sticky-cta.alb-hidden{transform:translateY(110%)}
+  .alb-sticky-cta .alb-btn{width:100%;padding:15px 20px;font-size:16px}
+}
+</style>
+
+<div class="alb-landing" id="alb-top">
+
+  <!-- ============================ HERO ============================ -->
+  <header class="alb-hero">
+    <div class="alb-container">
+      <div class="alb-hero__grid">
+        <div>
+          <span class="alb-hero__badge"><span class="alb-dot" aria-hidden="true"></span>Estamos aceptando barberos en Louisville, KY</span>
+          <h1>Tú haces los cortes.<br><span class="alb-accent">Nosotros te llenamos la agenda.</span></h1>
+          <p class="alb-hero__sub">AL Bookings conecta tu talento con clientes que ya están buscando barbero. Nosotros invertimos en el marketing y gestionamos tus reservas. Tú solo te dedicas a lo que mejor sabes hacer.</p>
+          <div class="alb-hero__ctas">
+            <a class="alb-btn alb-btn--primary" href="#registro" aria-label="Ir al formulario de registro de barberos">Quiero recibir clientes
+              <svg class="alb-btn__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="alb-btn alb-btn--ghost" href="#como-funciona" aria-label="Ver cómo funciona el proceso">Ver cómo funciona</a>
+          </div>
+          <ul class="alb-hero__checks">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Registro gratuito</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sin permanencia</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Clientes confirmados</li>
+          </ul>
+        </div>
+
+        <div class="alb-hero__art" aria-hidden="true">
+          <!-- Ilustración: tarjeta de solicitud de cita (SVG inline, sin peticiones externas) -->
+          <svg viewBox="0 0 520 460" role="img" aria-label="Ilustración de una solicitud de cita confirmada en la plataforma AL Bookings">
+            <defs>
+              <linearGradient id="albg1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#0b4f9c"/><stop offset="1" stop-color="#2f80ed"/>
+              </linearGradient>
+            </defs>
+            <rect x="70" y="40" width="380" height="330" rx="24" fill="#ffffff" stroke="#e5e7eb"/>
+            <rect x="70" y="40" width="380" height="74" rx="24" fill="url(#albg1)"/>
+            <rect x="70" y="90" width="380" height="24" fill="url(#albg1)"/>
+            <circle cx="112" cy="77" r="16" fill="#ffffff" opacity=".25"/>
+            <text x="140" y="72" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#ffffff">AL Bookings</text>
+            <text x="140" y="92" font-family="Inter,sans-serif" font-size="11.5" fill="#dbeafe">Nueva solicitud de cita</text>
+            <circle cx="130" cy="165" r="26" fill="#eaf1fb"/>
+            <text x="130" y="171" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#0b4f9c">C</text>
+            <text x="172" y="160" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#222222">Carlos M.</text>
+            <text x="172" y="181" font-family="Inter,sans-serif" font-size="12.5" fill="#666666">Corte clásico + barba</text>
+            <rect x="96" y="215" width="150" height="56" rx="12" fill="#f7f9fc" stroke="#e5e7eb"/>
+            <text x="112" y="238" font-family="Inter,sans-serif" font-size="11" fill="#666666">FECHA</text>
+            <text x="112" y="258" font-family="Inter,sans-serif" font-size="13.5" font-weight="600" fill="#222222">Vie · 4:30 PM</text>
+            <rect x="258" y="215" width="150" height="56" rx="12" fill="#f7f9fc" stroke="#e5e7eb"/>
+            <text x="274" y="238" font-family="Inter,sans-serif" font-size="11" fill="#666666">ZONA</text>
+            <text x="274" y="258" font-family="Inter,sans-serif" font-size="13.5" font-weight="600" fill="#222222">Louisville, KY</text>
+            <rect x="96" y="296" width="312" height="48" rx="12" fill="url(#albg1)"/>
+            <text x="252" y="325" text-anchor="middle" font-family="Inter,sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">Aceptar reserva</text>
+            <g>
+              <rect x="300" y="128" width="188" height="46" rx="23" fill="#ffffff" stroke="#e5e7eb"/>
+              <circle cx="326" cy="151" r="13" fill="#e6f9f2"/>
+              <path d="m320.5 151 4 4 7-8" stroke="#10b981" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="348" y="156" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="#222222">Reserva confirmada</text>
+            </g>
+            <g>
+              <rect x="36" y="368" width="216" height="52" rx="26" fill="#ffffff" stroke="#e5e7eb"/>
+              <circle cx="64" cy="394" r="14" fill="#eaf1fb"/>
+              <path d="M58 394h12M64 388v12" stroke="#0b4f9c" stroke-width="2.4" stroke-linecap="round"/>
+              <text x="88" y="390" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#222222">+12 solicitudes</text>
+              <text x="88" y="406" font-family="Inter,sans-serif" font-size="11" fill="#666666">esta semana</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Franja de confianza -->
+      <div class="alb-trust alb-reveal">
+        <div class="alb-trust__box">
+          <div class="alb-trust__item">
+            <span class="alb-trust__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg></span>
+            <div><strong>+500 reservas gestionadas</strong><span>en nuestra plataforma</span></div>
+          </div>
+          <div class="alb-trust__item">
+            <span class="alb-trust__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-7-7 18-2.5-7.5L3 11z"/></svg></span>
+            <div><strong>Marketing profesional</strong><span>campañas activas todos los días</span></div>
+          </div>
+          <div class="alb-trust__item">
+            <span class="alb-trust__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg></span>
+            <div><strong>Soporte cercano</strong><span>te acompañamos en todo el proceso</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+  <!-- ========================= BENEFICIOS ========================= -->
+  <section class="alb-section" id="beneficios" aria-labelledby="alb-benef-title">
+    <div class="alb-container">
+      <div class="alb-split">
+        <div class="alb-reveal">
+          <span class="alb-eyebrow">Beneficios</span>
+          <h2 class="alb-h2" id="alb-benef-title">Deja de buscar clientes.<br>Empieza a recibirlos.</h2>
+          <p class="alb-lead">La mayoría de los barberos pierde horas cada semana publicando, respondiendo mensajes y persiguiendo citas que al final no llegan. Ese es exactamente el trabajo que nosotros hacemos por ti.</p>
+          <ul class="alb-split__list">
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Nosotros conseguimos los clientes.</strong> Tú haces los cortes.</span></li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Nosotros hacemos el marketing.</strong> Campañas digitales activas para que te encuentren.</span></li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Nosotros gestionamos las reservas.</strong> Tu agenda, organizada y sin mensajes cruzados.</span></li>
+          </ul>
+        </div>
+        <div class="alb-benefits">
+          <div class="alb-card alb-reveal">
+            <span class="alb-card__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+            <h3>Clientes confirmados</h3>
+            <p>Cada solicitud llega verificada y confirmada. Nada de citas fantasma que te dejan la silla vacía.</p>
+          </div>
+          <div class="alb-card alb-reveal">
+            <span class="alb-card__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+            <h3>Agenda organizada</h3>
+            <p>Reservas ordenadas por día y hora, con recordatorios. Tú decides cuándo trabajas.</p>
+          </div>
+          <div class="alb-card alb-reveal">
+            <span class="alb-card__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></span>
+            <h3>Más ingresos</h3>
+            <p>Más sillas ocupadas por semana significa ingresos más estables y predecibles.</p>
+          </div>
+          <div class="alb-card alb-reveal">
+            <span class="alb-card__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+            <h3>Menos tiempo perdido</h3>
+            <p>Olvídate de publicar y perseguir mensajes: ese trabajo lo hacemos nosotros por ti.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= CÓMO FUNCIONA ======================= -->
+  <section class="alb-section alb-section--alt" id="como-funciona" aria-labelledby="alb-how-title">
+    <div class="alb-container">
+      <div class="alb-section-head alb-reveal">
+        <span class="alb-eyebrow">Cómo funciona</span>
+        <h2 class="alb-h2" id="alb-how-title">Empezar es más simple de lo que imaginas</h2>
+        <p class="alb-lead">Cuatro pasos. Sin papeleo complicado y sin ningún pago por registrarte.</p>
+      </div>
+      <div class="alb-steps">
+        <div class="alb-step alb-reveal">
+          <span class="alb-step__num" aria-hidden="true">1</span>
+          <span class="alb-step__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+          <h3>Te registras</h3>
+          <p>Completa el formulario en menos de 2 minutos. Solo datos básicos de tu trabajo.</p>
+        </div>
+        <div class="alb-step alb-reveal">
+          <span class="alb-step__num" aria-hidden="true">2</span>
+          <span class="alb-step__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+          <h3>Revisamos tu perfil</h3>
+          <p>Nuestro equipo revisa tu información y se pone en contacto contigo.</p>
+        </div>
+        <div class="alb-step alb-reveal">
+          <span class="alb-step__num" aria-hidden="true">3</span>
+          <span class="alb-step__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg></span>
+          <h3>Te damos de alta</h3>
+          <p>Te agregamos a la plataforma como barbero disponible en tu zona.</p>
+        </div>
+        <div class="alb-step alb-reveal">
+          <span class="alb-step__num" aria-hidden="true">4</span>
+          <span class="alb-step__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg></span>
+          <h3>Recibes solicitudes</h3>
+          <p>Los clientes empiezan a llegar a tu agenda. Tú aceptas las citas que te convienen.</p>
+        </div>
+      </div>
+      <div class="alb-steps__cta alb-reveal">
+        <a class="alb-btn alb-btn--primary" href="#registro" aria-label="Registrarme como barbero ahora">Registrarme ahora
+          <svg class="alb-btn__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== POR QUÉ ELEGIRNOS ===================== -->
+  <section class="alb-section" id="por-que" aria-labelledby="alb-why-title">
+    <div class="alb-container">
+      <div class="alb-section-head alb-reveal">
+        <span class="alb-eyebrow">Por qué AL Bookings</span>
+        <h2 class="alb-h2" id="alb-why-title">Una plataforma pensada para que tú crezcas</h2>
+        <p class="alb-lead">No somos una barbería ni competimos contigo. Somos el equipo de marketing y gestión que trabaja para que tu silla nunca esté vacía.</p>
+      </div>
+      <div class="alb-why">
+        <div class="alb-card alb-reveal">
+          <span class="alb-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m17 11 2 2 4-4"/></svg></span>
+          <h3>Clientes reales</h3>
+          <p>Personas que buscan barbero en tu zona y reservan en serio, no curiosos.</p>
+        </div>
+        <div class="alb-card alb-reveal">
+          <span class="alb-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-7-7 18-2.5-7.5L3 11z"/></svg></span>
+          <h3>Marketing continuo</h3>
+          <p>Invertimos en publicidad digital todos los días para atraer clientes nuevos.</p>
+        </div>
+        <div class="alb-card alb-reveal">
+          <span class="alb-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg></span>
+          <h3>Reservas organizadas</h3>
+          <p>Citas confirmadas, con fecha, hora y servicio claros desde el primer mensaje.</p>
+        </div>
+        <div class="alb-card alb-reveal">
+          <span class="alb-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg></span>
+          <h3>Soporte real</h3>
+          <p>Hablas con personas, no con robots. Te acompañamos antes y después del alta.</p>
+        </div>
+        <div class="alb-card alb-reveal">
+          <span class="alb-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 3.8 8.4 9 9 5.2-.6 9-4 9-9V7z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <h3>Sin complicaciones</h3>
+          <p>Sin contratos de permanencia ni letra pequeña. Si no te convence, te retiras.</p>
+        </div>
+        <div class="alb-card alb-reveal">
+          <span class="alb-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M2 12h20M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18"/></svg></span>
+          <h3>Mayor visibilidad</h3>
+          <p>Tu trabajo llega a cientos de personas que hoy no saben que existes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== TESTIMONIOS ======================== -->
+  <!-- NOTA: los 3 testimonios de abajo son CONTENIDO DE EJEMPLO.
+       Reemplazar por testimonios reales de barberos antes o poco
+       después del lanzamiento. No usar en anuncios como si fueran reales. -->
+  <section class="alb-section alb-section--alt" id="testimonios" aria-labelledby="alb-testi-title">
+    <div class="alb-container">
+      <div class="alb-section-head alb-reveal">
+        <span class="alb-eyebrow">Testimonios</span>
+        <h2 class="alb-h2" id="alb-testi-title">Barberos que ya trabajan con nosotros</h2>
+      </div>
+      <div class="alb-testis">
+        <article class="alb-testi alb-reveal">
+          <div class="alb-testi__stars" role="img" aria-label="Calificación: 5 de 5 estrellas">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          </div>
+          <p class="alb-testi__quote">"Antes dependía de que me escribieran por Instagram. Ahora las citas me llegan solas y mi semana está organizada desde el lunes."</p>
+          <div class="alb-testi__person">
+            <span class="alb-testi__avatar" style="background:linear-gradient(135deg,#0b4f9c,#2f80ed)" aria-hidden="true">JR</span>
+            <div><strong>José R. — Testimonio de ejemplo</strong><span>Barbero · Louisville, KY</span></div>
+          </div>
+        </article>
+        <article class="alb-testi alb-reveal">
+          <div class="alb-testi__stars" role="img" aria-label="Calificación: 5 de 5 estrellas">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          </div>
+          <p class="alb-testi__quote">"Trabajo a domicilio y pensé que sería complicado. Me registré, me llamaron al día siguiente y esa misma semana ya tenía solicitudes."</p>
+          <div class="alb-testi__person">
+            <span class="alb-testi__avatar" style="background:linear-gradient(135deg,#083c77,#0b4f9c)" aria-hidden="true">DM</span>
+            <div><strong>Daniel M. — Testimonio de ejemplo</strong><span>Barbero a domicilio · Louisville, KY</span></div>
+          </div>
+        </article>
+        <article class="alb-testi alb-reveal">
+          <div class="alb-testi__stars" role="img" aria-label="Calificación: 5 de 5 estrellas">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          </div>
+          <p class="alb-testi__quote">"Lo que más valoro es que las citas llegan confirmadas. Ya no pierdo tardes enteras esperando a alguien que no aparece."</p>
+          <div class="alb-testi__person">
+            <span class="alb-testi__avatar" style="background:linear-gradient(135deg,#2f80ed,#10b981)" aria-hidden="true">LA</span>
+            <div><strong>Luis A. — Testimonio de ejemplo</strong><span>Barbero con local · Louisville, KY</span></div>
+          </div>
+        </article>
+      </div>
+      <p class="alb-demo-note">* Testimonios ilustrativos de ejemplo. Serán sustituidos por opiniones reales de barberos de la plataforma.</p>
+    </div>
+  </section>
+
+  <!-- ============================ FAQ ============================ -->
+  <section class="alb-section" id="faq" aria-labelledby="alb-faq-title">
+    <div class="alb-container">
+      <div class="alb-section-head alb-reveal">
+        <span class="alb-eyebrow">Preguntas frecuentes</span>
+        <h2 class="alb-h2" id="alb-faq-title">Resolvemos tus dudas antes de empezar</h2>
+      </div>
+      <div class="alb-faq alb-reveal">
+        <details>
+          <summary>¿Registrarme tiene algún costo?<svg class="alb-faq__chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p class="alb-faq__body">No. El registro es totalmente gratuito y no te pedimos ningún pago por adelantado. Las condiciones de colaboración se explican con total claridad cuando revisamos tu perfil.</p>
+        </details>
+        <details>
+          <summary>¿Cómo recibo los clientes?<svg class="alb-faq__chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p class="alb-faq__body">Nosotros promocionamos los servicios con campañas de marketing digital. Cuando un cliente de tu zona reserva, te llega la solicitud con fecha, hora y servicio para que la confirmes.</p>
+        </details>
+        <details>
+          <summary>¿Necesito tener un local propio?<svg class="alb-faq__chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p class="alb-faq__body">No es obligatorio. Aceptamos barberos con local, que trabajan desde casa, a domicilio o en modalidad mixta. En el formulario nos indicas cómo trabajas.</p>
+        </details>
+        <details>
+          <summary>¿Puedo trabajar desde casa o a domicilio?<svg class="alb-faq__chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p class="alb-faq__body">Sí. Muchos clientes buscan justamente servicio a domicilio o un barbero de confianza que atienda en su casa. Solo necesitamos saberlo para enviarte el tipo de solicitudes correcto.</p>
+        </details>
+        <details>
+          <summary>¿Puedo aceptar o rechazar reservas?<svg class="alb-faq__chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p class="alb-faq__body">Sí. Tú tienes el control de tu agenda: aceptas las citas que te convienen y rechazas las que no puedas atender. Solo te pedimos responder con rapidez para no perder al cliente.</p>
+        </details>
+        <details>
+          <summary>¿Qué zonas cubren?<svg class="alb-faq__chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p class="alb-faq__body">Actualmente operamos en Louisville, Kentucky y sus alrededores. Si trabajas en otra zona, regístrate igualmente: estamos creciendo y te avisaremos cuando lleguemos a tu área.</p>
+        </details>
+        <details>
+          <summary>¿Qué pasa después de registrarme?<svg class="alb-faq__chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p class="alb-faq__body">Nuestro equipo revisa tu perfil y te contacta por teléfono o WhatsApp para conocerte, resolver tus dudas y completar tu alta en la plataforma.</p>
+        </details>
+        <details>
+          <summary>¿Cuánto tarda la revisión de mi perfil?<svg class="alb-faq__chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p class="alb-faq__body">Normalmente entre 24 y 72 horas hábiles. Si marcaste que quieres recibir clientes de inmediato, tu solicitud tiene prioridad.</p>
+        </details>
+        <details>
+          <summary>¿Necesito experiencia o requisitos especiales?<svg class="alb-faq__chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p class="alb-faq__body">Buscamos barberos que hagan un trabajo de calidad y traten bien a sus clientes. Nos ayuda mucho ver tu Instagram o portafolio, por eso lo pedimos en el formulario.</p>
+        </details>
+        <details>
+          <summary>¿Yo decido mis horarios?<svg class="alb-faq__chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p class="alb-faq__body">Sí. En el registro nos indicas tu disponibilidad y solo te enviaremos solicitudes dentro de esos horarios. Puedes actualizarla cuando quieras.</p>
+        </details>
+        <details>
+          <summary>¿Cómo me pagan los clientes?<svg class="alb-faq__chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p class="alb-faq__body">Los clientes te pagan tus servicios directamente, como lo haces hoy. Los detalles de la colaboración con AL Bookings se explican de forma transparente durante la llamada de alta.</p>
+        </details>
+        <details>
+          <summary>¿Puedo darme de baja cuando quiera?<svg class="alb-faq__chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p class="alb-faq__body">Sí. No hay permanencia ni penalizaciones. Si en algún momento decides dejar la plataforma, basta con avisarnos.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= FORMULARIO ========================= -->
+  <section class="alb-section alb-section--alt alb-form-section" id="registro" aria-labelledby="alb-form-title">
+    <div class="alb-container">
+      <div class="alb-form-wrap">
+        <div class="alb-form-side alb-reveal">
+          <span class="alb-eyebrow">Registro de barberos</span>
+          <h2 id="alb-form-title">Da el primer paso hoy.<br>Es gratis y sin compromiso.</h2>
+          <p class="alb-lead">Completa el formulario y nuestro equipo te contactará para activar tu perfil. Mientras más completo, más rápido empezamos.</p>
+          <ul class="alb-split__list">
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Menos de 2 minutos para completarlo</span></li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Respuesta en 24–72 horas hábiles</span></li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Tus datos solo se usan para contactarte</span></li>
+          </ul>
+        </div>
+        <div class="alb-form-card alb-reveal">
+          <div class="alb-form-card__head">
+            <h3>Regístrate como barbero</h3>
+            <p>Cuéntanos cómo trabajas y empieza a recibir solicitudes de clientes.</p>
+          </div>
+
+          [fluentform id="123"]
+
+          <p class="alb-form-secure">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            Información protegida. Nunca compartimos tus datos con terceros.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================== CTA FINAL ========================== -->
+  <section class="alb-final" aria-labelledby="alb-final-title">
+    <div class="alb-container">
+      <h2 id="alb-final-title">Tu silla no debería estar vacía nunca</h2>
+      <p>Cada semana hay clientes en Louisville buscando un barbero como tú. La única pregunta es si esas citas llegarán a tu agenda o a la de otro.</p>
+      <a class="alb-btn alb-btn--white" href="#registro" aria-label="Ir al formulario de registro">Quiero recibir clientes
+        <svg class="alb-btn__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <p class="alb-final__note">Registro gratuito · Sin permanencia · Tú controlas tu agenda</p>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- =========================== FOOTER =========================== -->
+  <footer class="alb-footer">
+    <div class="alb-container">
+      <div class="alb-footer__row">
+        <div>
+          <div class="alb-footer__brand">AL Bookings LLC</div>
+          <p>© 2026 AL Bookings LLC. Todos los derechos reservados.</p>
+        </div>
+        <nav aria-label="Enlaces legales">
+          <a href="/politica-de-privacidad">Política de privacidad</a>
+          <a href="/terminos-y-condiciones">Términos y condiciones</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CTA fijo inferior (solo visible en móvil, se oculta al llegar al formulario) -->
+  <div class="alb-sticky-cta" id="alb-sticky">
+    <a class="alb-btn alb-btn--primary" href="#registro" aria-label="Ir al formulario de registro">Quiero recibir clientes</a>
+  </div>
+
+</div>
+
+<!-- Datos estructurados: organización (SEO) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "AL Bookings LLC",
+  "url": "https://albookings.com",
+  "logo": "https://albookings.com/wp-content/uploads/2026/04/Logo-elegante-de-AL-Bookings.png",
+  "description": "Plataforma de marketing digital y gestión de citas que conecta a barberos y especialistas de belleza con clientes en Louisville, Kentucky.",
+  "email": "info@albookings.com",
+  "telephone": "+1-502-795-8430",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Louisville",
+    "addressRegion": "KY",
+    "addressCountry": "US"
+  },
+  "sameAs": [
+    "https://www.instagram.com/aivanlynbookinglab",
+    "https://www.facebook.com/share/18FUFMqpTS"
+  ]
+}
+</script>
+
+<script>
+/* JS mínimo y sin dependencias: animaciones de entrada, FAQ exclusivo
+   y CTA fijo móvil. Todo degrada correctamente si JS no carga. */
+(function(){
+  var root=document.querySelector('.alb-landing');
+  if(!root)return;
+  root.classList.add('alb-js');
+
+  /* Animación de entrada al hacer scroll */
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items=root.querySelectorAll('.alb-reveal');
+  if('IntersectionObserver' in window&&!reduced){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('alb-in');io.unobserve(e.target);}
+      });
+    },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    items.forEach(function(el){io.observe(el);});
+  }else{
+    items.forEach(function(el){el.classList.add('alb-in');});
+  }
+
+  /* FAQ: al abrir una pregunta se cierran las demás */
+  var faqs=root.querySelectorAll('.alb-faq details');
+  faqs.forEach(function(d){
+    d.addEventListener('toggle',function(){
+      if(d.open){faqs.forEach(function(o){if(o!==d)o.open=false;});}
+    });
+  });
+
+  /* CTA fijo móvil: ocultarlo cuando el formulario está a la vista */
+  var sticky=document.getElementById('alb-sticky');
+  var form=document.getElementById('registro');
+  if(sticky&&form&&'IntersectionObserver' in window){
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        sticky.classList.toggle('alb-hidden',e.isIntersecting);
+      });
+    },{threshold:.15}).observe(form);
+  }
+})();
+</script>
